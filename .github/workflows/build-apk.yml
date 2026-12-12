@@ -20,10 +20,16 @@ jobs:
           distribution: "temurin"
           cache: "gradle"
 
-      - name: Restore debug keystore from repo
+      - name: Prepare Debug Keystore
         run: |
           if [ ! -f debug.keystore ] && [ -f debug.keystore.base64 ]; then
-            base64 -d debug.keystore.base64 > debug.keystore
+            base64 -d debug.keystore.base64 > debug.keystore || rm -f debug.keystore
+          fi
+          if [ ! -f debug.keystore ]; then
+            keytool -genkey -v -keystore debug.keystore \
+              -alias androiddebugkey -storepass android -keypass android \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -dname "CN=Android Debug,O=Android,C=US"
           fi
 
       - name: Prepare Release Keystore
@@ -46,10 +52,6 @@ jobs:
           fi
           echo "KEYSTORE_PATH=$GITHUB_WORKSPACE/my-upload-key.jks" >> "$GITHUB_ENV"
 
-      - name: Print Release Signing Fingerprints (for Firebase Google Sign-In)
-        run: |
-          keytool -list -v -keystore "$KEYSTORE_PATH" -alias upload -storepass "$STORE_PASSWORD" -keypass "$KEY_PASSWORD" | grep -E "SHA1:|SHA256:" || true
-
       - name: Make gradlew executable
         run: chmod +x gradlew
 
@@ -63,7 +65,7 @@ jobs:
           path: app/build/outputs/apk/release/app-release.apk
           retention-days: 30
 
-      - name: Upload Surya Dash Debug APK (Pre-registered Sign-In)
+      - name: Upload Surya Dash Debug APK
         uses: actions/upload-artifact@v4
         with:
           name: Surya-Dash-debug-apk
