@@ -1,0 +1,6 @@
+{
+  "name": "Surya Dash",
+  "description": "A Temple Run-inspired 3D endless runner set across shifting Golden Surya Ruins and Neon Chandra Sanctum realms with swipe & tilt controls, power-ups, upgrades, and cloud leaderboards.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

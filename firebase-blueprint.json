@@ -1,0 +1,91 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Player progression, currency, unlocked runners, power-up upgrade levels, and control preferences.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the player." },
+        "displayName": { "type": "string", "description": "Player display name shown in profile and leaderboard." },
+        "coins": { "type": "integer", "description": "Current Surya coin balance." },
+        "highScore": { "type": "integer", "description": "All-time best score across runs." },
+        "bestDistanceMeters": { "type": "integer", "description": "All-time longest run distance in meters." },
+        "totalRuns": { "type": "integer", "description": "Total completed runs count." },
+        "selectedRunnerId": { "type": "string", "enum": ["aarav", "tara", "veer", "kaya"] },
+        "unlockedRunnerIds": { "type": "array", "description": "Bounded list of unlocked runner IDs." },
+        "magnetLevel": { "type": "integer", "description": "Upgrade level (1-5) for Coin Magnet duration." },
+        "shieldLevel": { "type": "integer", "description": "Upgrade level (1-5) for Surya Shield duration." },
+        "boostLevel": { "type": "integer", "description": "Upgrade level (1-5) for Agni Boost duration." },
+        "multiplierLevel": { "type": "integer", "description": "Upgrade level (1-5) for 2x Gem duration." },
+        "completedMissionIds": { "type": "array", "description": "Bounded list of completed mission IDs." },
+        "tiltEnabled": { "type": "boolean", "description": "Whether accelerometer tilt steering is active." },
+        "soundEnabled": { "type": "boolean", "description": "Whether synthesized arcade audio effects are enabled." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp when profile was created." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp of last profile update." }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "coins",
+        "highScore",
+        "bestDistanceMeters",
+        "totalRuns",
+        "selectedRunnerId",
+        "unlockedRunnerIds",
+        "magnetLevel",
+        "shieldLevel",
+        "boostLevel",
+        "multiplierLevel",
+        "completedMissionIds",
+        "tiltEnabled",
+        "soundEnabled",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "RunHistoryEntry": {
+      "title": "RunHistoryEntry",
+      "description": "Individual Surya Dash run summary stored in the player's history subcollection.",
+      "type": "object",
+      "properties": {
+        "score": { "type": "integer", "description": "Final score achieved during the run." },
+        "distanceMeters": { "type": "integer", "description": "Total meters run." },
+        "coinsCollected": { "type": "integer", "description": "Coins banked during the run." },
+        "runnerId": { "type": "string", "enum": ["aarav", "tara", "veer", "kaya"] },
+        "realmShifts": { "type": "integer", "description": "Number of Surya-Chandra realm shifts survived." },
+        "endedReason": { "type": "string", "description": "Short label describing how the run ended." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp when the run completed." }
+      },
+      "required": ["score", "distanceMeters", "coinsCollected", "runnerId", "realmShifts", "endedReason", "createdAt"]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Public high-score entry per player for the global temple leaderboard.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID owning this leaderboard entry." },
+        "runnerName": { "type": "string", "description": "Public player display name." },
+        "avatarRunnerId": { "type": "string", "enum": ["aarav", "tara", "veer", "kaya"] },
+        "bestScore": { "type": "integer", "description": "Player best score used for ranking." },
+        "bestDistanceMeters": { "type": "integer", "description": "Player longest distance in meters." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp when first ranked." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp of latest personal best." }
+      },
+      "required": ["userId", "runnerName", "avatarRunnerId", "bestScore", "bestDistanceMeters", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private player progression document scoped to userId."
+    },
+    "/users/{userId}/runs/{runId}": {
+      "schema": { "$ref": "#/entities/RunHistoryEntry" },
+      "description": "Player run history records scoped under the owning user."
+    },
+    "/leaderboard/{userId}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Global leaderboard scores writable only by the owning player."
+    }
+  }
+}

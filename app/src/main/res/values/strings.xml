@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">Surya Dash</string>
+    <string name="tagline">SURYA &amp; CHANDRA ENDLESS RUNNER</string>
+    <string name="play_now">START RUN</string>
+    <string name="tab_home">Temple</string>
+    <string name="tab_runners">Runners</string>
+    <string name="tab_upgrades">Sanctum</string>
+    <string name="tab_ranks">Records</string>
+    <string name="pause_title">Run Paused</string>
+    <string name="resume_run">Resume Run</string>
+    <string name="quit_run">Return to Temple</string>
+    <string name="game_over_title">The Guardian Strikes</string>
+    <string name="play_again">RUN AGAIN</string>
+    <string name="back_to_temple">Temple Hub</string>
+</resources>
